@@ -1,0 +1,81 @@
+name: Build CarLauncher for TEYES (Release)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'project.zip'
+      - '.github/workflows/build-teyes-release.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-teyes-release:
+    name: Build TEYES Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager 'platforms;android-34' 'build-tools;34.0.0' 'platform-tools'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Unpack TEYES-only project
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f project.zip || { echo '::error::project.zip is missing'; exit 1; }
+          rm -rf proj dist
+          mkdir -p proj dist
+          unzip -q project.zip -d proj
+          test -f proj/settings.gradle
+          test -f proj/app/src/teyes/AndroidManifest.xml
+          test -f proj/carlau-test-debug.keystore
+          grep -q "release" proj/app/build.gradle
+
+      - name: Build TEYES Release only
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -p proj clean assembleTeyesRelease
+          APK="$(find proj/app/build/outputs/apk/teyes/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          test -n "$APK" || { echo '::error::TEYES Release APK was not created'; exit 1; }
+          cp "$APK" dist/CarLauncher-TEYES-Release.apk
+
+      - name: Verify APK signature and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          "$BT/apksigner" verify --verbose --print-certs dist/CarLauncher-TEYES-Release.apk
+          "$BT/aapt" dump badging dist/CarLauncher-TEYES-Release.apk | grep -E "^package:|^sdkVersion:|^targetSdkVersion:"
+          "$BT/aapt" dump badging dist/CarLauncher-TEYES-Release.apk | grep -q "package: name='com.carlauncher.hu'"
+          ls -lh dist/CarLauncher-TEYES-Release.apk
+
+      - name: Upload TEYES Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarLauncher-TEYES-Release
+          path: dist/CarLauncher-TEYES-Release.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,42 @@
+/* общие стили: иконки приложений и окно выбора приложения */
+.ico{display:grid;place-items:center;position:relative}
+.ico svg{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ico.real{background:none!important;box-shadow:none!important}
+.ico.real:before{display:none}
+.ico.real img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.ico.empty{background:rgba(255,255,255,.06)!important;border:2px dashed rgba(255,255,255,.22);box-shadow:none!important}
+.ico.empty:before{display:none}
+.ico.empty svg{width:40%;height:40%;stroke:rgba(255,255,255,.45)}
+#sheet{position:fixed;inset:0;display:none;place-items:center;z-index:50;background:rgba(0,0,0,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#stage #sheet{position:absolute}
+#sheet.on{display:grid}
+#pn{width:min(1100px,94%);max-height:88%;display:flex;flex-direction:column;overflow:hidden;border-radius:40px;color:#f4f4f6;font-family:'Manrope',system-ui,sans-serif;border:1px solid transparent;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02) 50%) padding-box,#15161c padding-box,linear-gradient(150deg,rgba(255,255,255,.4),rgba(255,255,255,.06) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.22)) border-box;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#sheet.on #pn{animation:pnIn .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes pnIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.ph{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:96px;padding:16px 20px 16px 34px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-bottom:1px solid rgba(255,255,255,.09)}
+#pn h3{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:0}
+.px{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;font:inherit}
+.px:active{background:rgba(255,59,107,.3);border-color:rgba(255,59,107,.6);transform:scale(.94)}
+.px svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.og{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:22px 28px 30px;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1}
+.op{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:17px;font-weight:600;padding:12px 4px;border-radius:26px;min-width:0;color:#e6e8f0}
+.op:active{background:#23252f}
+.op span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.op .ico{width:84px;height:84px;border-radius:26px}
+.op.clr{color:#ff7a96}
+#toast{position:fixed}
+#stage #toast{position:absolute}
+@media(max-height:560px){.ph{min-height:68px;padding:8px 14px 8px 24px}#pn h3{font-size:24px}.px{width:50px;height:50px}.og{padding:14px 18px 20px;gap:8px}.op .ico{width:64px;height:64px;border-radius:20px}.op{font-size:14px}}
+@media(max-width:760px){.og{grid-template-columns:repeat(4,1fr)}}
+/* ---- список приложений: секции, алфавитная полоса ---- */
+.pb{flex:1;min-height:0;display:flex}
+.og{position:relative}
+.sec{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:8px 0 0;font-size:13px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--ac,#ff6a3d)}
+.sec:first-child{margin-top:0}
+.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac,#ff6a3d) 45%,transparent),transparent)}
+.al{flex:none;width:48px;display:flex;flex-direction:column;align-items:stretch;padding:14px 8px 18px 0;touch-action:none;-webkit-user-select:none;user-select:none}
+.al button{flex:1 1 0;min-height:0;display:grid;place-items:center;padding:0;border-radius:8px;border:0;background:none;color:#8e92a2;font:700 13px/1 'Manrope',system-ui,sans-serif;cursor:pointer;overflow:hidden;transition:color .15s,background .15s}
+.al.dense button{font-size:11px}
+.al button.on{color:#0a0a0c;background:var(--ac,#ff6a3d)}
+.al svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round}
+@media(max-height:560px){.al{width:40px}.al button{font-size:11px}}

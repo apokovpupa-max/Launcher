@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- Копия настроек в /sdcard/CarLauncher: переживает удаление приложения -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- Спектр звука для анимации плеера -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Ниже — permission уровня signature: сработают, только если лаунчер
+         подписан тем же ключом, что и прошивка (platform key). Если ключи
+         не совпадают, система просто тихо их не выдаст — лаунчер не упадёт. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" />
+    <!-- Нужно для встраивания окна навигатора/радио через ActivityView -->
+    <uses-permission android:name="android.permission.INJECT_EVENTS" />
+    <!-- Required by ActivityView; Android may still deny it because protectionLevel=signature. -->
+    <uses-permission android:name="android.permission.MANAGE_ACTIVITY_STACKS" />
+    <!-- Чтобы проверить и, если получится, напрямую управлять тюнером FM/AM -->
+    <uses-permission android:name="android.permission.ACCESS_BROADCAST_RADIO" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+
+        <!-- Сам лаунчер (главный экран) -->
+        <activity
+            android:name=".LauncherActivity"
+            android:exported="true"
+            android:resizeableActivity="true"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|density|uiMode"
+            android:launchMode="singleTask"
+            android:resumeWhilePausing="true"
+            android:screenOrientation="sensorLandscape"
+            android:stateNotNeeded="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Настройки лаунчера (иконка в списке приложений) -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|density|uiMode"
+            android:label="@string/settings_name"
+            android:screenOrientation="sensorLandscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Нужен только для доступа к «Сейчас играет» -->
+        <service
+            android:name=".MediaService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+    <!-- Запускается не самим приложением, а вручную командой adb (см. EmbedInstrument.java) -->
+    <!-- Класс находится в Java-пакете com.carlauncher, а applicationId — com.carlauncher.hu. -->
+    <instrumentation
+        android:name="com.carlauncher.EmbedInstrument"
+        android:targetPackage="com.carlauncher.hu" />
+</manifest>

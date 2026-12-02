@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Настройки лаунчера</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--ac:#ff6a3d;--ac2:#6a3dff;--bg:#07080c;--tx:#f4f4f6;--mu:#9a9eac;--ln:rgba(255,255,255,.09);--pn:#11131a;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;width:100%;background:var(--bg)}
+body{font-family:"Manrope",Roboto,"Noto Sans",system-ui,sans-serif;color:var(--tx);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:active{opacity:.82}
+#app{display:flex;height:100%;min-height:0;gap:14px;padding:14px}
+#side{width:232px;flex:none;min-height:0;display:flex;flex-direction:column;gap:6px;padding:16px 12px;border-radius:26px;background:var(--pn);border:1px solid var(--ln)}
+#side h1{font-size:23px;font-weight:800;letter-spacing:-.4px;padding:0 12px 12px}
+.tab{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 13px;border-radius:16px;font-size:16px;line-height:1.15;font-weight:700;color:#c5c8d4;text-align:left;position:relative}
+.tab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tab span{min-width:0;white-space:normal}.tab.on{background:var(--ac);color:#0a0a0c}
+.tab .dot{position:absolute;right:12px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;background:#ff3b6b;display:none}
+.tab.bad .dot{display:block}.tab.on .dot{background:#0a0a0c}
+.sp{flex:1;min-height:8px}
+.done{height:50px;flex:none;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:16px;font-weight:800}
+#main{flex:1;min-width:0;min-height:0;border-radius:26px;background:var(--pn);border:1px solid var(--ln);overflow-y:auto;overscroll-behavior:contain;padding:22px 26px;-webkit-overflow-scrolling:touch}
+#main h2{font-size:28px;font-weight:800;letter-spacing:-.6px;margin-bottom:4px;line-height:1.15}
+.sub{font-size:14px;color:var(--mu);line-height:1.4;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--ln);min-height:66px}
+.row:first-of-type{border-top:0}
+.row .t{flex:1;min-width:0}
+.row b{display:block;font-size:17px;font-weight:700;line-height:1.2}
+.row small{display:block;font-size:13px;color:var(--mu);margin-top:4px;line-height:1.3}
+#speed-row{margin:8px 0;padding:14px 16px;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);border-radius:18px;background:linear-gradient(110deg,color-mix(in srgb,var(--ac) 17%,transparent),rgba(255,255,255,.035));min-height:78px}
+#speed-row b{font-size:18px}#speed-row small{font-size:13px}
+.btn{min-height:46px;padding:0 17px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);font-size:15px;font-weight:700;white-space:normal;line-height:1.15;flex:none;max-width:210px}
+.btn.pr{background:var(--ac);color:#0a0a0c;border-color:transparent}
+.pill{padding:7px 10px;border-radius:14px;font-size:12px;font-weight:800;flex:none;background:rgba(255,59,107,.18);color:#ff7a96;white-space:nowrap}
+.pill.ok{background:rgba(70,224,122,.16);color:#58e888}
+.sw{width:58px;height:34px;border-radius:18px;background:rgba(255,255,255,.14);position:relative;flex:none;transition:.18s}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.18s}
+.sw.on{background:var(--ac)}.sw.on:after{left:27px}
+.seg{display:flex;padding:3px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid var(--ln);flex:none}
+.seg button{min-height:40px;padding:0 14px;border-radius:19px;font-size:14px;font-weight:700;color:var(--mu);white-space:nowrap}
+.seg button.on{background:var(--ac);color:#0a0a0c}
+.pal{display:flex;gap:12px;flex-wrap:wrap;padding:8px 0 12px}
+.pal button{width:48px;height:48px;border-radius:50%;border:3px solid transparent;background:linear-gradient(135deg,var(--a),var(--b))}
+.pal button.on{border-color:#fff;box-shadow:0 0 14px var(--a)}
+.dockrow{display:flex;gap:12px;justify-content:space-between;padding-top:12px;flex-wrap:wrap}
+.dockrow button{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1 1 100px;max-width:150px;font-size:13px;font-weight:600;color:#cfd1dc;min-width:0}
+.dockrow .ico{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;position:relative}
+.dockrow em{font-style:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app{display:flex;align-items:center;gap:9px;flex:0 1 42%;min-width:150px;max-width:260px;padding:6px 12px 6px 6px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--ln)}
+.app .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;position:relative;flex:none}
+.app span.n{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+input{font:inherit;color:inherit;width:128px;min-width:0;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);padding:0 10px;font-size:15px;-webkit-user-select:text;user-select:text}
+input::placeholder{color:#6b6f80}
+.help{font-size:13px;color:var(--mu);line-height:1.45;padding-top:12px;margin-top:5px;border-top:1px solid var(--ln)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:12px!important}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;z-index:90;padding:11px 18px;border-radius:18px;background:var(--ac);color:#0a0a0c;font-size:14px;font-weight:700;transition:.2s;pointer-events:none;max-width:90%;white-space:normal;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){#app{gap:9px;padding:9px}#side{width:66px;padding:10px 6px;border-radius:18px}#side h1,.tab span{display:none}.tab{justify-content:center;padding:0;min-height:48px}.tab .dot{right:7px;top:7px;margin:0}#main{padding:17px 18px;border-radius:18px}}
+@media(max-height:760px){#app{padding:9px;gap:10px}#side{padding:12px 9px;gap:4px}#side h1{font-size:20px;padding-bottom:7px}.tab{min-height:48px;font-size:15px}#main{padding:16px 22px}#main h2{font-size:25px}.row{min-height:58px;padding:8px 0}.row b{font-size:16px}.row small{font-size:12px}.btn{min-height:40px;font-size:14px}.done{height:44px}}
+@media(max-width:700px){.row{flex-wrap:wrap}.row .t{flex-basis:100%}.row .pill{margin-left:0}.app{max-width:100%;flex-basis:100%}.btn{max-width:100%}}
+#side{overflow-y:auto;scrollbar-width:none}#side::-webkit-scrollbar{display:none}
+.done{position:sticky;bottom:0}
+@media(max-height:560px){#side{padding:8px 6px;gap:3px}#side h1{display:none}.tab{min-height:40px;font-size:14px}.done{height:40px;font-size:14px}}
+@media(max-width:980px){.done{font-size:12px;padding:0}}
+/* ---- оформление меню ---- */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(720px 440px at 12% -8%,color-mix(in srgb,var(--ac) 26%,transparent),transparent 70%),radial-gradient(620px 420px at 100% 105%,color-mix(in srgb,var(--ac2) 22%,transparent),transparent 70%)}
+#app{position:relative}
+#side,#main{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 170px),var(--pn);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.35)}
+#side h1{background:linear-gradient(90deg,#fff,color-mix(in srgb,var(--ac) 65%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tab{transition:background .2s,color .2s}
+.tab svg{box-sizing:content-box;width:20px;height:20px;padding:5px;border-radius:12px;background:rgba(255,255,255,.07)}
+.tab.on{background:linear-gradient(120deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--ac2)));box-shadow:0 8px 22px color-mix(in srgb,var(--ac) 38%,transparent)}
+.tab.on svg{background:rgba(0,0,0,.14)}
+#main h2:after{content:"";display:block;width:48px;height:4px;border-radius:2px;margin:9px 0 6px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.row,.row:first-of-type{border:1px solid var(--ln);border-radius:18px;background:rgba(255,255,255,.035);padding:12px 16px;margin-top:10px}
+.row[data-a="t"]:active{background:rgba(255,255,255,.075)}
+.sw{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
+.sw:after{box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.sw.on{background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 60%,var(--ac2)));box-shadow:0 0 16px color-mix(in srgb,var(--ac) 45%,transparent)}
+.pill:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.btn.pr{background:linear-gradient(120deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--ac2)));box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 30%,transparent)}
+.done{background:linear-gradient(120deg,rgba(255,255,255,.14),rgba(255,255,255,.06))}
+.pal button.on{transform:scale(1.1)}
+#main.enter>*{animation:up .34s ease-out both}
+#main.enter>*:nth-child(2){animation-delay:.04s}#main.enter>*:nth-child(3){animation-delay:.08s}#main.enter>*:nth-child(4){animation-delay:.12s}#main.enter>*:nth-child(n+5){animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ---- стеклянный фон панелей ---- */
+#side,#main{border:1px solid transparent;background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.025) 45%,rgba(255,255,255,.05)) padding-box,linear-gradient(rgba(10,10,18,.6),rgba(10,10,18,.6)) padding-box,linear-gradient(150deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 30%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.26)) border-box;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
+html.lite #side,html.lite #main{backdrop-filter:none;-webkit-backdrop-filter:none;background:#14151c}
+.row,.row:first-of-type{background:rgba(255,255,255,.04)}
+/* ---- группы ---- */
+h3.grp{display:flex;align-items:center;gap:10px;margin:22px 0 2px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--ac)}
+h3.grp:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,transparent),transparent)}
+h3.grp:first-of-type{margin-top:14px}
+/* ---- ползунок ---- */
+input[type=range]{-webkit-appearance:none;appearance:none;width:240px;height:44px;padding:0;border:0;background:none;flex:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ac) var(--v,100%),rgba(255,255,255,.14) var(--v,100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 0 14px color-mix(in srgb,var(--ac) 60%,transparent),0 2px 5px rgba(0,0,0,.5)}
+/* ---- предпросмотр ---- */
+.pvw{position:relative;width:100%;max-width:500px;aspect-ratio:808/697;margin:12px 0 4px;border-radius:22px;overflow:hidden;background:radial-gradient(60% 50% at 20% 10%,color-mix(in srgb,var(--ac) 18%,transparent),transparent),#07080c;border:1px solid var(--ln)}
+.pvs{position:absolute;left:0;top:0;width:808px;height:697px;transform-origin:0 0;font-family:'Manrope',system-ui,sans-serif;color:#f4f4f6}
+.pvs .g{position:absolute;left:0;width:808px;border-radius:44px;border:1px solid transparent;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06)) padding-box,linear-gradient(rgba(14,14,22,.92),rgba(14,14,22,.92)) padding-box,linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 30%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.3)) border-box}
+.pvs .gh{top:0;height:156px}.pvs .gp{top:176px;height:521px;background:radial-gradient(520px 320px at 12% 0,color-mix(in srgb,var(--ac) 30%,transparent),transparent 70%) padding-box,linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06)) padding-box,linear-gradient(rgba(14,14,22,.92),rgba(14,14,22,.92)) padding-box,linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 30%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.3)) border-box}
+.pvs .clk{position:absolute;left:36px;top:18px;font-size:112px;font-weight:200;letter-spacing:-5px;line-height:1.15;background:linear-gradient(180deg,#fff 22%,color-mix(in srgb,#fff 60%,var(--ac)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pvs .dt{position:absolute;left:330px;top:48px;font-size:27px;font-weight:700}.pvs .dt span{display:block;font-size:19px;font-weight:500;color:#9a9eac;margin-top:4px}
+.pvs .art{position:absolute;left:32px;top:30px;width:220px;height:220px;border-radius:34px;background:linear-gradient(150deg,var(--ac),var(--ac2));box-shadow:0 18px 50px color-mix(in srgb,var(--ac) 45%,transparent),0 0 0 1px rgba(255,255,255,.14)}
+.pvs .art:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.28),transparent 42%)}
+.pvs .vn{position:absolute;left:126px;top:40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,var(--ac) 0 16%,#0b0b0e 16.5% 19%,transparent 19.5%),repeating-radial-gradient(circle,#18181d 0 2px,#09090c 2px 4px)}
+.pvs .ti{position:absolute;left:332px;top:34px;font-size:22px;font-weight:600;color:#9a9eac}.pvs .ti b{display:block;font-size:42px;font-weight:800;letter-spacing:-1.5px;color:#f4f4f6;margin-top:6px}
+.pvs .eqb{position:absolute;left:332px;top:150px;height:100px;width:436px;display:flex;gap:7px;align-items:flex-end}
+.pvs .eqb i{width:9px;border-radius:5px;background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 30%,transparent))}
+.pvs .bar{position:absolute;left:32px;right:32px;top:288px;height:6px;border-radius:3px;background:rgba(255,255,255,.1)}
+.pvs.glass-progress .bar{height:16px;top:283px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.055));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.28)}
+.pvs .bar i{position:absolute;left:0;top:0;bottom:0;width:62%;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 30%,transparent),color-mix(in srgb,var(--ac) 88%,#fff));box-shadow:0 0 10px color-mix(in srgb,var(--ac) 35%,transparent)}
+.pvs.glass-progress .bar i{border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.52),color-mix(in srgb,var(--ac) 72%,rgba(255,255,255,.22)));box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 0 8px color-mix(in srgb,var(--ac) 25%,transparent)}
+.pvs .bar i:after{content:"";position:absolute;right:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff}
+.pvs.glass-progress .bar i:after{right:-8px;top:-2px;width:18px;height:18px;background:linear-gradient(145deg,#fff,rgba(235,240,255,.82))}
+.pvs .cb{position:absolute;top:358px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14)}
+.pvs .cb svg{fill:#fff;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.pvs .cb.pp{background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 70%,#fff),var(--ac));border:0;box-shadow:0 0 44px color-mix(in srgb,var(--ac) 55%,transparent)}.pvs .cb.pp svg{fill:#0a0a0c;stroke:#0a0a0c}
+.pvs .og2{position:absolute;left:30px;right:30px;bottom:10px;height:4px;pointer-events:none;z-index:3;border-radius:99px;background:rgba(255,255,255,.075);box-shadow:inset 0 1px 1px rgba(0,0,0,.24);overflow:hidden;opacity:var(--rb,1)}
+.pvs .ogfill{position:absolute;inset:0 auto 0 0;width:100%;border-radius:inherit;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 58%,transparent),color-mix(in srgb,var(--ac) 82%,#fff 18%));opacity:.78;box-shadow:0 0 9px color-mix(in srgb,var(--ac) 55%,transparent);transition:transform .52s linear}
+.pvs .ogfill:after{content:"";position:absolute;right:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.58));opacity:.7}
+.pvs .cb path{stroke-linecap:round}
+.pvs.noorb .og2{display:none}
+.pvcap{font-size:12px;color:var(--mu);margin:0 0 4px}
+html.lite body:before{display:none}
+html.lite *{animation:none!important;transition:none!important}
+/* предпросмотр шапки в новой сетке */
+.pvs .gh{display:flex;align-items:center;gap:16px;padding:0 18px 0 26px}
+.pvs .gh .clk,.pvs .gh .dt{position:static;line-height:1}
+.pvs .gh .clk{font-size:80px;letter-spacing:-4px;background:none;color:#f4f4f6;-webkit-background-clip:border-box;background-clip:border-box;text-shadow:0 0 36px color-mix(in srgb,var(--ac) 55%,transparent)}
+.pvs .gh .dt{font-size:26px;line-height:1.15}.pvs .gh .dt span{font-size:20px;margin-top:5px}
+.pvs .pcn{width:56px;height:110px;gap:6px;padding:5px;flex:none}
+.pvs .pcn i{width:44px;height:44px;min-width:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.pvs .pcn i svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pvl{width:1px;height:84px;flex:none;background:linear-gradient(transparent,rgba(255,255,255,.3),transparent)}
+.pwx{display:flex;align-items:center;gap:14px;flex:1;min-width:0}.pwx svg{width:64px;height:48px;flex:none}
+.pwx b{display:block;font-size:44px;line-height:1;letter-spacing:-2px;font-weight:600}.pwx span{display:block;font-size:14px;font-weight:700;color:#d6d9e4;margin-top:6px;white-space:nowrap}
+.pcn{width:48px;height:132px;flex:none;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:6px 0}
+.pcn i{width:20px;height:20px;border-radius:50%;border:3px solid currentColor}
+.pvdim{position:absolute;inset:0;z-index:6;pointer-events:none;background:#080400;transition:opacity .4s}
+/* ---- v3: прокручиваемый список вкладок, группы-карточки, сводка ---- */
+#side{overflow:hidden;gap:0;padding:14px 10px 12px}
+#side h1{flex:none}
+#tabs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding:2px 0;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+.tab{flex:none}
+.tab svg{color:var(--tc,#c5c8d4);background:color-mix(in srgb,var(--tc,#fff) 16%,transparent)}
+.tab.on svg{color:#0a0a0c;background:rgba(0,0,0,.16)}
+#side .done{position:static;flex:none;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border:0;color:#0a0a0c;background:linear-gradient(120deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--ac2)));box-shadow:0 8px 20px color-mix(in srgb,var(--ac) 32%,transparent)}
+.done svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.grpc{margin-top:12px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--ln);overflow:hidden}
+.grpc>.row,.grpc>.row:first-of-type{margin:0;border:0;border-top:1px solid var(--ln);border-radius:0;background:none}
+.grpc>.row:first-child{border-top:0}
+.grpc>.row[data-a="t"]:active{background:rgba(255,255,255,.07)}
+.grpc>#likebox:not(:empty){padding:4px 18px 14px;border-top:1px solid var(--ln)}
+#likebox:empty{display:none}
+.grpc .help{border:0;margin:0;padding:12px 4px 0}
+h3.grp+.grpc,h3.grp+.pal,h3.grp+.row{margin-top:8px}
+.hero{display:flex;align-items:center;gap:16px;margin:14px 0 4px;padding:16px 20px;border-radius:22px;border:1px solid rgba(255,59,107,.35);background:linear-gradient(110deg,rgba(255,59,107,.14),rgba(255,255,255,.03))}
+.hero.ok{border-color:rgba(88,232,136,.4);background:linear-gradient(110deg,rgba(88,232,136,.14),rgba(255,255,255,.03))}
+.hero .hi{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;flex:none;background:rgba(255,59,107,.2);color:#ff7a96}
+.hero.ok .hi{background:rgba(88,232,136,.2);color:#58e888}
+.hero .hi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hero .ht{flex:1;min-width:0}.hero b{display:block;font-size:19px;font-weight:800}.hero small{display:block;font-size:13px;color:var(--mu);margin-top:3px;line-height:1.35}
+.hero .hs{display:flex;gap:5px;flex:none}.hero .hs i{width:26px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}.hero .hs i.ok{background:#58e888;box-shadow:0 0 8px rgba(88,232,136,.5)}
+#main{padding-bottom:30px}
+.row[role=switch]:focus-visible,.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
+@media(max-width:700px){.row{flex-wrap:nowrap}.row .t{flex:1 1 0;min-width:0}.app{flex:0 1 44%;min-width:130px;max-width:none}.btn{max-width:210px}}
+@media(max-width:520px){.row{flex-wrap:wrap}.row .t{flex-basis:100%}}
+@media(max-width:980px){#side{padding:10px 6px}#tabs{gap:3px}.done span{display:none}#side .done{height:48px;padding:0}.hero .hs{display:none}}
+@media(max-height:560px){#side{padding:8px 6px}#side .done{height:44px;margin-top:6px}.tab{min-height:44px}.tab svg{width:18px;height:18px;padding:4px}}
+@media(max-height:480px){#main{padding:12px 18px 22px}#main h2{font-size:22px}#main h2:after{margin:6px 0 2px}.row{min-height:50px;padding:6px 14px}.row b{font-size:15px}.sub{margin-bottom:4px}.hero{padding:10px 14px;margin-top:8px}.hero .hi{width:40px;height:40px}.hero b{font-size:16px}.pvw{max-width:380px}}
+/* ---- список приложений ---- */
+.apg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
+.ap{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px 10px;min-width:0;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--ln);font-size:12.5px;font-weight:600;color:#cfd1dc;transition:opacity .2s,background .2s}
+.ap .ico{width:54px;height:54px;border-radius:16px}
+.ap em{font-style:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap:after{content:"";position:absolute;top:7px;right:7px;width:19px;height:19px;border-radius:50%;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0c' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/12px no-repeat}
+.ap.off{opacity:.5;background:rgba(255,255,255,.015)}
+.ap.off:after{background:rgba(255,255,255,.16)}
+.ap.off .ico img{filter:grayscale(1)}
+.ap:active{background:rgba(255,255,255,.09)}
+@media(max-height:480px){.apg{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.ap{padding:9px 4px 8px}.ap .ico{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <nav id="side"></nav>
+ <main id="main"></main>
+</div>
+<div id="toast"></div>
+<script src="common.js"></script>
+<script>
+const root=document.documentElement,$=s=>document.querySelector(s);
+const tg=on=>`<span class="sw ${on?'on':''}"></span>`;
+const appName=p=>p&&appMap[p]?esc(appMap[p].l):'Не выбрано';
+const IC={
+ emb:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><rect x="12" y="11" width="6" height="5" rx="1.5"/></svg>',
+ sys:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ look:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.5-1.300.3-2.300 1.700-2.300H17a4 4 0 0 0 4-4c0-5-4-9.500-9-9.500z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.500" r="1"/></svg>',
+ scr:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+ dock:'<svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 9h.01M12 9h.01M17 9h.01" stroke-width="3"/></svg>',
+ apps:'<svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+ ck:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ lst:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg>',
+ wx:'<svg viewBox="0 0 24 24"><path d="M6.500 18.500a4 4 0 0 1-.4-7.980 6 6 0 0 1 11.400 1.480 3.250 3.250 0 0 1-.6 6.500z"/></svg>'
+};
+const TABC={sys:'#58e888',look:'#c58bff',ck:'#7a9dff',wx:'#5ee0ff',scr:'#ffc83d',dock:'#3de0c8',apps:'#ff8a5c',emb:'#9aa3c0',lst:'#ff7ab6'};
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>';
+const TABS=[['sys','Система'],['look','Оформление'],['ck','Часы и дата'],['wx','Погода'],['scr','Экран'],['dock','Нижняя панель'],['apps','Навигатор и музыка'],['lst','Список приложений'],['emb','Встраивание']];
+function pvHtml(){
+ const eq=[22,30,26,38,48,56,44,60,70,58,46,64,52,40,34,48,58,66,50,38,30,42,54,44,32,26,36,28].map(h=>`<i style="height:${h}px"></i>`).join('');
+ const ic=(d,w,o)=>`<svg viewBox="0 0 24 24" style="width:${w}px;height:${w}px${o?';fill:none':''}"><path d="${d}"/></svg>`;
+ const glass=cfg.progressStyle==='glass';
+ return `<div class="pvw"><div class="pvs ${+cfg.orbSec?'':'noorb'} ${glass?'glass-progress':''}"><div class="pvdim" style="opacity:${cfg.night==='on'?(.3*({soft:.6,mid:1,strong:1.5}[cfg.nightLvl]||1)).toFixed(2):0}"></div>
+  <div class="g gh"><div class="clk">09:41</div><i class="pvl"></i><div class="dt">Вторник<span>1 декабря</span></div><i class="pvl"></i>
+   <div class="pwx"><svg viewBox="0 0 104 80"><circle cx="38" cy="30" r="20" fill="#ffc94d"/><path d="M28 70a18 18 0 0 1 4-35 24 24 0 0 1 45 6 15 15 0 0 1-3 29z" fill="#e6ebff"/></svg><div><b>−3°</b><span>Переменная облачность</span></div></div><i class="pvl"></i>
+   <div class="pcn"><i style="color:#5ee0ff"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></i><i style="color:#6d9cff"><svg viewBox="0 0 24 24"><path d="M6 7l12 10-6 5V2l6 5L6 17"/></svg></i></div>
+   <div class="og2"><i class="ogfill"></i></div></div>
+  <div class="g gp"><div class="vn" style="${cfg.fx===false?'left:104px':''}"></div><div class="art"></div>
+   <div class="ti">M83<b>Midnight City</b></div><div class="eqb">${eq}</div>
+   <div class="bar"><i></i></div>
+   <div class="cb" style="left:86px;width:88px;height:88px;top:380px;opacity:.5">${ic('M4 11l15-7-3 7h4v9H4z',34,1)}</div>
+   <div class="cb" style="left:206px;width:116px;height:116px;top:366px">${ic('M6 5v14M19 5v14l-11-7z',44)}</div>
+   <div class="cb pp" style="left:336px;width:136px;height:136px;top:356px">${ic('M8 5v14l11-7z',54)}</div>
+   <div class="cb" style="left:486px;width:116px;height:116px;top:366px">${ic('M18 5v14M5 5v14l11-7z',44)}</div>
+   <div class="cb" style="left:634px;width:88px;height:88px;top:380px;opacity:.5">${ic('M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z',34,1)}</div>
+   </div>
+ </div></div>`}
+let pvLast=0,pvOLast=0;
+function pvFit(){document.querySelectorAll('.pvw').forEach(w=>{const v=w.firstElementChild;if(v)v.style.transform='scale('+(w.clientWidth/808)+')'})}
+function pvTick(){const v=document.querySelector('.pvs');if(!v)return;
+ const t=Date.now(),per=(+cfg.orbSec||60)*1000,o=(t%per)/per;
+ pvOLast=o;
+ const of=v.querySelector('.ogfill');if(of)of.style.transform='scaleX('+o.toFixed(5)+')';
+}
+setInterval(pvTick,500);addEventListener('resize',pvFit);
+let likeHtml='';
+function likeLabel(){const v=cfg.likeAct||'';return v?'Назначено вручную: '+esc(v.slice(2)):'Ищется автоматически по названию кнопки плеера. Если лайк не ставится, назначьте вручную.'}
+function likeScan(){
+ const i=J(N.likeInfo?N.likeInfo():'{}')||{};
+ if(!i.session)return '<p class="help">Запустите музыку в плеере (например, «Звук») и нажмите «Настроить» ещё раз: кнопки плеера видны только во время его работы.</p>';
+ const bt=(v,l)=>`<button class="btn" style="max-width:none;margin:4px 6px 4px 0" data-a="likeset" data-v="${esc(v)}">${esc(l)}</button>`;
+ let h=`<div class="help">Плеер: <b>${esc(i.pkg||'?')}</b>. Выберите кнопку, которая ставит лайк:<br>`+bt('','Авто (по названию)');
+ (i.custom||[]).forEach(c=>{h+=bt('c:'+c.id,'Кнопка плеера: '+(c.name||c.id))});
+ (i.notif||[]).forEach(n=>{h+=bt('n:'+n,'В уведомлении: '+n)});
+ if(!(i.custom||[]).length&&!(i.notif||[]).length)h+='<br>Плеер не отдаёт лаунчеру кнопок. Остаётся стандартный рейтинг (тип '+esc(i.rating)+'); если лайк не ставится, этот плеер управляется только из своего окна.';
+ return h+'</div>'}
+let tab=sessionStorage.getItem('tab')||'scr',ST={},enter=true;
+const seg=(k,opts)=>`<div class="seg">${opts.map(o=>`<button data-a="set" data-k="${k}" data-v="${o[0]}" class="${cfg[k]===o[0]?'on':''}">${o[1]}</button>`).join('')}</div>`;
+
+function page(){
+ const fixed=cfg.accentMode==='fixed';
+ if(tab==='sys')return `<h2>Система</h2><p class="sub">Эти разрешения нужны для работы лаунчера. Красная точка в меню — что-то не выдано.</p>
+  <div class="hero" id="sys-hero"><div class="hi"></div><div class="ht"><b>Проверяю…</b><small></small></div><div class="hs"><i></i><i></i><i></i><i></i></div></div>
+  <div class="row"><div class="t"><b>Лаунчер по умолчанию</b><small>Чтобы кнопка «Домой» открывала этот лаунчер.</small></div><span class="pill" id="s-def">…</span><button class="btn pr" data-a="def">Сделать основным</button></div>
+  <div class="row"><div class="t"><b>Доступ к уведомлениям</b><small>Трек, обложка, управление плеером и данные навигатора.</small></div><span class="pill" id="s-notif">…</span><button class="btn" data-a="notif">Открыть</button></div>
+  <div class="row"><div class="t"><b>Не ограничивать батарею</b><small>Иначе система может выгружать лаунчер из памяти.</small></div><span class="pill" id="s-bat">…</span><button class="btn" data-a="bat">Разрешить</button></div>
+  <div class="row"><div class="t"><b>Геолокация</b><small>Для спидометра и погоды.</small></div><span class="pill" id="s-loc">…</span><button class="btn" data-a="loc">Разрешить</button></div>
+  <div class="row"><div class="t"><b>Версия приложения</b><small>${esc(N.version?N.version():'?')}. Копия настроек хранится в /sdcard/CarLauncher/config.json и возвращается после переустановки.</small></div></div>
+  <p class="help">Если окно выбора не появилось: «Настройки Android → Приложения → Приложения по умолчанию → Главный экран». Если прежний лаунчер магнитолы не отпускает кнопку «Домой», в его «О приложении» нажмите «Удалить настройки по умолчанию».</p>
+  <div class="row"><div class="t"><b>Сообщить об ошибке</b><small>Соберёт версию Android, реальную подпись приложения, какие системные права выданы, и системный лог — и откроет «Поделиться», чтобы отправить текстом. Отчёт также копируется в буфер обмена.</small></div><button class="btn pr" data-a="report">Собрать и отправить</button></div>`;
+ if(tab==='look'){if(!cfg.progressStyle)cfg.progressStyle='classic';return `<h2>Оформление</h2>
+  <p class="pvcap">Предпросмотр — меняется сразу</p>${pvHtml()}
+  <h3 class="grp">Цвет</h3>
+  <div class="row"><div class="t"><b>Цвет акцента</b><small>${fixed?'Свой цвет':'Подстраивается под обложку трека'}</small></div>
+   <div class="seg"><button data-a="am" data-v="track" class="${fixed?'':'on'}">По обложке</button><button data-a="am" data-v="fixed" class="${fixed?'on':''}">Свой</button></div></div>
+  ${fixed?`<div class="pal">${PAL.map((p,i)=>`<button data-a="pal" data-i="${i}" style="--a:${p[0]};--b:${p[1]}" class="${cfg.accent===p[0]?'on':''}"></button>`).join('')}</div>`:''}
+  <h3 class="grp">Анимации</h3>
+  <div class="row" data-a="t" data-k="fx"><div class="t"><b>Эффекты плеера</b><small>Размытый фон из обложки, блик на обложке и выезжающая пластинка.</small></div>${tg(cfg.fx!==false)}</div>
+  <div class="row"><div class="t"><b>Полоса прогресса трека</b><small>Стандартная тонкая или высокая стеклянная с удобной перемоткой пальцем.</small></div>${seg('progressStyle',[['classic','Стандартная'],['glass','Стеклянная']])}</div>
+  <div class="row"><div class="t"><b>Отсчёт в шапке</b><small>Тонкая светящаяся полоса плавно заполняется слева направо за выбранное время.</small></div>${seg('orbSec',[['0','Выкл'],['120','2 мин'],['60','1 мин'],['30','30 с']])}</div>
+  <h3 class="grp">Ночь</h3>
+  <div class="row"><div class="t"><b>Ночной режим</b><small>${{off:'Выключен — интерфейс всегда одинаково яркий.',auto:'Плавно приглушает яркость от заката до рассвета. Время берётся из данных погоды.',on:'Приглушён постоянно — удобно проверить уровень.'}[cfg.night||'auto']}</small></div>${seg('night',[['off','Выкл'],['auto','Авто'],['on','Всегда']])}</div>
+  ${cfg.night==='off'?'':`<div class="row"><div class="t"><b>Уровень затемнения</b><small>Насколько сильно приглушаются фон, свечение и линии.</small></div>${seg('nightLvl',[['soft','Мягко'],['mid','Средне'],['strong','Сильно']])}</div>`}
+  <h3 class="grp">Производительность</h3>
+  <div class="row" data-a="t" data-k="lite"><div class="t"><b>Лёгкий режим</b><small>Без размытия и анимаций — если магнитола тормозит.</small></div>${tg(cfg.lite)}</div>
+  <div class="row" data-a="t" data-k="autoLite"><div class="t"><b>Авто-облегчение</b><small>Само включает лёгкий режим, если интерфейс начал тормозить.</small></div>${tg(cfg.autoLite!==false)}</div>`;}
+ if(tab==='ck'){const nm=p=>p&&appMap[p]?esc(appMap[p].l):'Системные';
+  return `<h2>Часы и дата</h2><p class="sub">Что открывается по нажатию на часы и на дату на главном экране. Если приложение не выбрано, открываются системные часы и календарь.</p>
+  <div class="row" data-a="t" data-k="clock24"><div class="t"><b>24-часовой формат</b></div>${tg(cfg.clock24)}</div>
+  <div class="row" data-a="t" data-k="skyTint"><div class="t"><b>Время суток в шапке</b><small>Оттенок шапки и подпись: утро, день, вечер, ночь.</small></div>${tg(cfg.skyTint!==false)}</div>
+  <div class="row"><div class="t"><b>Нажатие на часы</b><small>${cfg.clockPkg&&appMap[cfg.clockPkg]?'Выбранное приложение':'Системные часы'}</small></div><button class="app" data-a="clk">${appIcon(cfg.clockPkg)}<span class="n">${nm(cfg.clockPkg)}</span></button></div>
+  <div class="row"><div class="t"><b>Нажатие на дату</b><small>${cfg.datePkg&&appMap[cfg.datePkg]?'Выбранное приложение':'Системный календарь'}</small></div><button class="app" data-a="dat">${appIcon(cfg.datePkg)}<span class="n">${nm(cfg.datePkg)}</span></button></div>`}
+ if(tab==='wx')return `<h2>Погода</h2><p class="sub">Нажмите на погоду на главном экране — она обновится сразу.</p>
+  <div class="row" data-a="t" data-k="wDetails"><div class="t"><b>Подробности</b><small>Ощущаемая температура, минимум и максимум дня, ветер, влажность.</small></div>${tg(cfg.wDetails!==false)}</div>
+  <div class="row"><div class="t"><b>Температура</b></div>${seg('wUnit',[['c','°C'],['f','°F']])}</div>
+  <div class="row"><div class="t"><b>Скорость ветра</b></div>${seg('wWind',[['ms','м/с'],['kmh','км/ч']])}</div>
+  <div class="row"><div class="t"><b>Погода по координатам</b><small>Пусто — берётся с GPS. Пример: 55.75 и 37.62</small></div>
+   <input id="la" inputmode="decimal" placeholder="Широта" value="${esc(cfg.wLat)}"><input id="lo" inputmode="decimal" placeholder="Долгота" value="${esc(cfg.wLon)}"></div>`;
+ if(tab==='scr')return `<h2>Экран</h2>
+  <div class="row" data-a="t" data-k="keepOn"><div class="t"><b>Не гасить экран</b></div>${tg(cfg.keepOn)}</div>
+  <div class="row" data-a="t" data-k="immersive"><div class="t"><b>Скрывать системные панели</b><small>Полный экран без строки статуса.</small></div>${tg(cfg.immersive)}</div>
+  <div class="row" id="speed-row" data-a="t" data-k="showSpeedometer" role="button" aria-label="Переключить спидометр"><div class="t"><b>Спидометр на главном экране</b><small>Выключен — места под навигатор и виджеты больше. Включите, чтобы вернуть показ скорости.</small></div>${tg(!!cfg.showSpeedometer)}</div>`;
+ if(tab==='dock')return `<h2>Нижняя панель</h2><p class="sub">Нажмите на ячейку, чтобы выбрать приложение. На главном экране ячейку можно сменить долгим нажатием.</p>
+  <div class="dockrow">${cfg.dock.map((p,i)=>`<button data-a="dock" data-i="${i}">${appIcon(p)}<em>${p&&appMap[p]?esc(appMap[p].l):'Добавить'}</em></button>`).join('')}</div>`;
+ if(tab==='emb')return `<h2>Встраивание</h2>
+  <p class="sub">Встраивание зависит от системной прошивки магнитолы. Наличие Android 10 само по себе не гарантирует, что она разрешает помещать чужое приложение внутрь лаунчера. Ниже показаны реальные проверки, а не обещание, что окно уже работает.</p>
+  <div class="row"><div class="t"><b>Обнаружение фирменного PIP TEYES</b><small>Проверка доступных системных служб и свойств прошивки. Только чтение: неизвестные команды не отправляются.</small></div><button class="btn pr" data-a="pip-discovery">Собрать сведения</button></div>
+  <pre id="pip-discovery-result" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px;padding:14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--ln);font-size:12px">Отчёт ещё не собран.</pre>
+  <div class="row"><div class="t"><b>Проверка оконного режима Android</b><small>Показывает системные признаки поддержки. Это не подтверждение работы фирменного PIP TEYES.</small></div><span class="pill ${N.freeform&&N.freeform()?'ok':''}">${N.freeform&&N.freeform()?'Доступен':'Не обнаружен'}</span></div>
+  <div class="row"><div class="t"><b>Встраивание ActivityView</b><small>Экспериментальный запасной механизм. Состояние проверяется при запуске навигатора.</small></div><span class="pill ${N.embedSupported&&N.embedSupported()?'ok':''}">${N.embedSupported&&N.embedSupported()?'API найден':'Не подтверждено'}</span></div>
+  <p class="help">Не включайте неизвестные системные параметры вручную. Сначала собираем сведения о прошивке, затем выбираем совместимый способ запуска.</p>`;
+ if(tab==='lst'){const hid=new Set(cfg.hidden||[]),rec=(cfg.recent||[]).filter(p=>appMap[p]).length;
+  return `<h2>Список приложений</h2><p class="sub">Настройки окна «Все приложения» на главном экране. Скрытые приложения по-прежнему можно выбрать для навигатора, плеера, радио и нижней панели.</p>
+  <div class="row" data-a="t" data-k="recentOn"><div class="t"><b>Недавние приложения</b><small>Последние запущенные — отдельной строкой в начале списка.</small></div>${tg(cfg.recentOn!==false)}</div>
+  <div class="row"><div class="t"><b>История запусков</b><small id="recn">${rec?'В истории: '+rec:'Пока пусто'}</small></div><button class="btn" data-a="recclr">Очистить</button></div>
+  <div class="row"><div class="t"><b>Скрыто в списке</b><small id="hidn">${hidTxt()}</small></div><button class="btn" data-a="hideclr">Показать все</button></div>
+  <h3 class="grp">Нажмите, чтобы скрыть или вернуть</h3>
+  <div class="apg" id="apg">${sortedApps(apps).map(a=>`<button class="ap ${hid.has(a.p)?'off':''}" data-a="hide" data-p="${esc(a.p)}" aria-pressed="${!hid.has(a.p)}"><span class="ico real"><img alt=""></span><em>${esc(a.l)}</em></button>`).join('')}</div>`}
+ return `<h2>Навигатор и музыка</h2>
+  <div class="row"><div class="t"><b>Навигатор</b><small>Показывается в виджете справа</small></div><button class="app" data-a="nav">${appIcon(cfg.navPkg)}<span class="n">${appName(cfg.navPkg)}</span></button></div>
+  <div class="row" data-a="t" data-k="navWidget"><div class="t"><b>Показывать виджет навигатора</b><small>Выключите для проверки работы без встроенного окна.</small></div>${tg(cfg.navWidget!==false)}</div>
+  <div class="row" data-a="t" data-k="navEmbed"><div class="t"><b>Встраивать навигатор в виджет</b><small>${'Включено — пробовать встроенное окно. Выключено — запускать навигатор на весь экран.'}</small></div>${tg(cfg.navEmbed!==false)}</div>
+  <div class="row"><div class="t"><b>Музыкальный плеер</b><small>Показывается в карточке плеера</small></div><button class="app" data-a="mus">${appIcon(cfg.musicPkg)}<span class="n">${appName(cfg.musicPkg)}</span></button></div>
+  <div class="row"><div class="t"><b>Кнопка «лайк» в плеере</b><small>${likeLabel()}</small></div><button class="btn" data-a="likecfg">Настроить</button></div>
+  <div id="likebox">${likeHtml}</div>
+  <div class="row"><div class="t"><b>Радио</b><small>Открывается кнопкой слева от перемотки в плеере</small></div><button class="app" data-a="radio">${appIcon(cfg.radioPkg)}<span class="n">${appName(cfg.radioPkg)}</span></button></div>`;
+}
+
+const hidTxt=()=>{const n=(cfg.hidden||[]).filter(p=>appMap[p]).length;return n?'Скрыто приложений: '+n:'Показываются все приложения'};
+function fillApg(){const im=[...document.querySelectorAll('#apg .ap img')];let i=0;
+ (function f(){for(let n=0;n<10&&i<im.length;n++,i++)im[i].src=iconSrc(im[i].closest('.ap').dataset.p);if(i<im.length)setTimeout(f,16)})()}
+function render(){
+ const y=$('#main').scrollTop;
+ const fixed=cfg.accentMode==='fixed';
+ root.style.setProperty('--ac',fixed?cfg.accent:PAL[0][0]);root.style.setProperty('--ac2',fixed?cfg.accent2:PAL[0][1]);
+ const oldTabs=$('#tabs'),ty=oldTabs?oldTabs.scrollTop:0;
+ $('#side').innerHTML='<h1>Настройки</h1><div id="tabs">'+TABS.map(t=>`<button class="tab ${t[0]===tab?'on':''}" style="--tc:${TABC[t[0]]||'#fff'}" data-a="tab" data-v="${t[0]}" id="tb-${t[0]}" aria-label="${t[1]}">${IC[t[0]]||''}<span>${t[1]}</span><i class="dot"></i></button>`).join('')+'</div><button class="done" data-a="done" aria-label="Готово">'+CHECK+'<span>Готово</span></button>';
+ {const tb=$('#tabs');tb.scrollTop=ty;const on=tb.querySelector('.tab.on');if(on)on.scrollIntoView({block:'nearest'})}
+ $('#main').classList.toggle('enter',enter);enter=false;
+ document.documentElement.classList.toggle('lite',!!cfg.lite);
+ $('#main').innerHTML=page();
+ groupRows();
+ if(tab==='lst')fillApg();
+ $('#main').scrollTop=y;
+ pvFit();pvTick();refresh();
+}
+
+function groupRows(){const m=$('#main');let run=[];
+ const flush=()=>{if(run.some(n=>n.classList.contains('row'))){const g=document.createElement('div');g.className='grpc';run[0].before(g);run.forEach(n=>g.appendChild(n))}run=[]};
+ [...m.children].forEach(n=>{if((n.classList.contains('row')&&n.id!=='speed-row')||n.id==='likebox')run.push(n);else flush()});flush();
+ m.querySelectorAll('.row[data-a="t"]').forEach(r=>{const w=r.querySelector('.sw');r.setAttribute('role','switch');r.setAttribute('aria-checked',!!(w&&w.classList.contains('on')));r.tabIndex=0})}
+function heroUpd(s){const h=document.getElementById('sys-hero');if(!h)return;
+ const L=[['def','Лаунчер по умолчанию'],['notif','Доступ к уведомлениям'],['bat','Батарея'],['loc','Геолокация']],miss=L.filter(x=>!s[x[0]]);
+ h.classList.toggle('ok',!miss.length);
+ h.querySelector('b').textContent=miss.length?'Нужно настроить: '+miss.length:'Всё настроено';
+ h.querySelector('small').textContent=miss.length?miss.map(x=>x[1]).join(' · '):'Все разрешения выданы, лаунчер готов к работе.';
+ h.querySelector('.hi').innerHTML=miss.length?'<svg viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><path d="M10.300 3.900L2.400 18a2 2 0 0 0 1.700 3h15.800a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0z"/></svg>':CHECK;
+ h.querySelectorAll('.hs i').forEach((e,i)=>e.classList.toggle('ok',!!s[L[i][0]]))}
+function refresh(){
+ const s=J(N.status())||{};ST=s;
+ const set=(id,ok,a,b)=>{const e=document.getElementById(id);if(e){e.textContent=ok?a:b;e.classList.toggle('ok',!!ok)}};
+ set('s-def',s.def,'Включён','Не выбран');set('s-notif',s.notif,'Выдан','Нет доступа');set('s-loc',s.loc,'Выдана','Нет доступа');set('s-bat',s.bat,'Разрешено','Ограничена');
+ const t=document.getElementById('tb-sys');if(t)t.classList.toggle('bad',!(s.def&&s.notif&&s.loc&&s.bat));heroUpd(s);
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='done')return N.close();
+ if(a==='tab'){enter=true;tab=b.dataset.v;sessionStorage.setItem('tab',tab);$('#main').scrollTop=0;return render()}
+ if(a==='def')return N.setDefault();
+ if(a==='notif')return N.openNotifAccess();
+ if(a==='loc')return N.requestLocation();
+ if(a==='bat')return N.batteryOpt();
+ if(a==='report')return N.reportIssue();
+ if(a==='clk')return pick('Нажатие на часы',v=>{cfg.clockPkg=v;saveCfg();render()},{clear:true,clearLabel:'Системные'});
+ if(a==='dat')return pick('Нажатие на дату',v=>{cfg.datePkg=v;saveCfg();render()},{clear:true,clearLabel:'Системный'});
+ if(a==='hide'){const p=b.dataset.p,set=new Set(cfg.hidden||[]);set.has(p)?set.delete(p):set.add(p);cfg.hidden=[...set];
+  b.classList.toggle('off',set.has(p));b.setAttribute('aria-pressed',!set.has(p));const e=document.getElementById('hidn');if(e)e.textContent=hidTxt();return saveCfg()}
+ if(a==='hideclr'){cfg.hidden=[];saveCfg();toast('Все приложения снова в списке');return render()}
+ if(a==='recclr'){cfg.recent=[];saveCfg();toast('История очищена');return render()}
+ if(a==='likecfg'){likeHtml=likeScan();return render()}
+ if(a==='likeset'){cfg.likeAct=b.dataset.v;saveCfg();likeHtml='';toast(cfg.likeAct?'Кнопка лайка назначена':'Лайк: автоматически');return render()}
+ if(a==='pip-discovery'){const el=document.getElementById('pip-discovery-result');if(el){try{el.textContent=JSON.stringify(JSON.parse(N.teyesPipDiscoveryReport()),null,2)}catch(err){el.textContent='Не удалось получить отчёт: '+err}}return}
+ if(a==='am'){cfg.accentMode=b.dataset.v}
+ else if(a==='set'){cfg[b.dataset.k]=b.dataset.v}
+ else if(a==='pal'){const p=PAL[+b.dataset.i];cfg.accent=p[0];cfg.accent2=p[1]}
+ else if(a==='t'){const k=b.dataset.k;const dOn=['navEmbed','navWidget','skyTint','fx','wDetails','autoLite','recentOn'].includes(k);cfg[k]=dOn?(cfg[k]===false):!cfg[k]}
+ else if(a==='dock'){const i=+b.dataset.i;return pick('Приложение для ячейки '+(i+1),v=>{cfg.dock[i]=v;saveCfg();render()},{clear:!!cfg.dock[i]})}
+ else if(a==='nav')return pick('Навигатор',v=>{cfg.navPkg=v;saveCfg();render()});
+ else if(a==='mus')return pick('Музыкальный плеер',v=>{cfg.musicPkg=v;saveCfg();render()});
+ else if(a==='radio')return pick('Радио',v=>{cfg.radioPkg=v;saveCfg();render()});
+ saveCfg();render();
+});
+
+document.addEventListener('change',e=>{if(e.target.id==='la'){cfg.wLat=e.target.value.trim().replace(',','.');saveCfg()}if(e.target.id==='lo'){cfg.wLon=e.target.value.trim().replace(',','.');saveCfg()}});
+
+loadApps();loadCfg();render();setInterval(refresh,1500);
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+// versionCode считается от времени сборки (минуты с 1970 года), поэтому он ВСЕГДА больше,
+// чем у любой предыдущей сборки — даже если репозиторий пересоздали и номер запуска
+// на GitHub сбросился. Иначе Android отказывается ставить «более старую» версию поверх новой.
+def buildCode = (int) (System.currentTimeMillis() / 60000L)
+
+android {
+    namespace 'com.carlauncher'
+    compileSdk 34
+
+    flavorDimensions += 'target'
+
+    // Только магнитола TEYES: телефонный flavor удалён из этой сборки.
+    productFlavors {
+        teyes {
+            dimension 'target'
+        }
+    }
+
+    defaultConfig {
+        applicationId 'com.carlauncher.hu'
+        minSdk 21
+        // targetSdk 28: только так Android разрешает самому включать/выключать Wi-Fi и Bluetooth
+        targetSdk 28
+        // версия растёт с каждой сборкой, чтобы APK ставился поверх старого (см. buildCode выше)
+        versionCode buildCode
+        versionName "0.2-carlau-teyes.${runNumber}"
+    }
+
+    // Постоянный тестовый ключ: повторные сборки этого проекта имеют одинаковую подпись,
+    // поэтому следующую версию можно обновлять поверх предыдущей тестовой сборки.
+    // Это НЕ platform key прошивки TEYES и НЕ даёт android.uid.system.
+    signingConfigs {
+        test {
+            storeFile file('../carlau-test-debug.keystore')
+            storePassword 'carlau-test'
+            keyAlias 'carlau-test'
+            keyPassword 'carlau-test'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.test
+        }
+        release {
+            // Подписываем тем же постоянным тестовым ключом, чтобы последующие
+            // TEYES Release сборки этого проекта могли обновлять друг друга.
+            // Это НЕ platform key прошивки TEYES.
+            signingConfig signingConfigs.test
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // Нужна для Embed.java: собирает на лету настоящий класс-наследник
+    // скрытого абстрактного android.app.ActivityView.StateCallback —
+    // обычная рефлексия (Proxy) с абстрактными классами не работает,
+    // только с интерфейсами.
+    implementation 'net.bytebuddy:byte-buddy-android:1.17.5'
+}
