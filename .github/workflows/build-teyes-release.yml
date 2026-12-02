@@ -1,0 +1,73 @@
+
+name: Build CarLauncher for TEYES (Release)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'app/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+      - 'carlau-test-debug.keystore'
+      - '.github/workflows/build-teyes-release.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-teyes-release:
+    name: Build TEYES Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager 'platforms;android-34' 'build-tools;34.0.0' 'platform-tools'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Check project
+        run: |
+          test -f settings.gradle
+          test -f app/build.gradle
+          test -f app/src/teyes/AndroidManifest.xml
+          test -f carlau-test-debug.keystore
+
+      - name: Build TEYES Release
+        run: |
+          gradle --no-daemon clean assembleTeyesRelease
+          mkdir -p dist
+          APK=$(find app/build/outputs/apk/teyes/release -maxdepth 1 -name '*.apk' -print -quit)
+          test -n "$APK"
+          cp "$APK" dist/CarLauncher-TEYES-Release.apk
+
+      - name: Verify APK
+        run: |
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          "$BT/apksigner" verify --verbose dist/CarLauncher-TEYES-Release.apk
+          "$BT/aapt" dump badging dist/CarLauncher-TEYES-Release.apk | grep "com.carlauncher.hu"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarLauncher-TEYES-Release
+          path: dist/CarLauncher-TEYES-Release.apk
+          if-no-files-found: error
+          retention-days: 30
